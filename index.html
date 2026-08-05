@@ -429,7 +429,7 @@
       color: var(--text-muted);
     }
 
-    /* ===== Formularies e Inputs ===== */
+    /* ===== Formulários e Inputs ===== */
     .form-wrapper {
       max-width: 640px;
       margin: 0 auto;
@@ -600,7 +600,29 @@
       background: none;
       font-size: 1.25rem;
       cursor: pointer;
+      color: var(--text-muted);
     }
+
+    .modal-close:hover { color: var(--text); }
+
+    .login-msg {
+      font-size: 0.875rem;
+      margin-top: 0.75rem;
+      text-align: center;
+      display: none;
+    }
+    .login-msg.error { color: #dc2626; display: block; }
+    .login-msg.success { color: var(--success); display: block; }
+
+    .user-badge {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    .user-badge.visible { display: flex; }
 
     /* Responsive */
     @media (max-width: 768px) {
@@ -619,6 +641,7 @@
       .menu-toggle { display: flex; }
       .contact-grid, .form-row, .about-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -639,6 +662,10 @@
         <a href="#contactos">Contactos</a>
       </nav>
       <div class="header-cta">
+        <span class="user-badge" id="user-badge">
+          <span id="user-name"></span>
+          <button class="btn btn-outline btn-sm" id="btn-logout">Sair</button>
+        </span>
         <button class="btn btn-outline btn-sm" id="btn-open-login">Login</button>
         <a href="#admissoes" class="btn btn-primary btn-sm">Inscreva-se</a>
       </div>
@@ -663,6 +690,7 @@
           <input type="password" id="login-senha" required placeholder="••••••••">
         </div>
         <button type="submit" id="btn-submit-login" class="btn btn-primary btn-block">Entrar</button>
+        <p class="login-msg" id="login-msg"></p>
       </form>
     </div>
   </div>
@@ -706,7 +734,7 @@
         <div class="about-card">
           <h3>🎯 Compromisso com a Formação</h3>
           <p>O nosso compromisso é garantir uma aprendizagem orientada para a prática, ética e inovação. Trabalhamos continuadamente para capacitar nossos estudantes com conhecimentos técnicos sólidos e visão de mercado.</p>
-          <p>Promovemos o desenvolvimento comunitário e socioeconómico de Boane e do país através do ensino qualificado e alinhado com as necessidades Reais das empresas e indústrias.</p>
+          <p>Promovemos o desenvolvimento comunitário e socioeconómico de Boane e do país através do ensino qualificado e alinhado com as necessidades reais das empresas e indústrias.</p>
         </div>
       </div>
     </div>
@@ -722,7 +750,6 @@
       </div>
 
       <div class="courses-grid">
-        <!-- 1. Serviços e Administração -->
         <div class="course-area">
           <div class="course-area-header">
             <span class="course-area-icon">📋</span>
@@ -736,7 +763,6 @@
           </ul>
         </div>
 
-        <!-- 2. Idiomas -->
         <div class="course-area">
           <div class="course-area-header">
             <span class="course-area-icon">🗣️</span>
@@ -747,7 +773,6 @@
           </ul>
         </div>
 
-        <!-- 3. Beleza e Cuidado Pessoal -->
         <div class="course-area">
           <div class="course-area-header">
             <span class="course-area-icon">💅</span>
@@ -758,7 +783,6 @@
           </ul>
         </div>
 
-        <!-- 4. Educação -->
         <div class="course-area">
           <div class="course-area-header">
             <span class="course-area-icon">👶</span>
@@ -769,7 +793,6 @@
           </ul>
         </div>
 
-        <!-- 5. Cozinha -->
         <div class="course-area">
           <div class="course-area-header">
             <span class="course-area-icon">👨‍🍳</span>
@@ -780,7 +803,6 @@
           </ul>
         </div>
 
-        <!-- 6. Técnica / Industrial -->
         <div class="course-area">
           <div class="course-area-header">
             <span class="course-area-icon">🔧</span>
@@ -797,7 +819,7 @@
     </div>
   </section>
 
-  <!-- Processo de Admissão e Formuário de Inscrição -->
+  <!-- Processo de Admissão e Formulário de Inscrição -->
   <section class="section" id="admissoes">
     <div class="container">
       <div class="section-header">
@@ -806,7 +828,6 @@
         <p class="section-desc">Siga os passos simples abaixo para garantir a sua vaga na ETAP.</p>
       </div>
 
-      <!-- Processo de Admissão -->
       <div class="admission-steps">
         <div class="step-card">
           <div class="step-number">1</div>
@@ -830,7 +851,6 @@
         </div>
       </div>
 
-      <!-- Formulario de Inscrição -->
       <div class="form-wrapper">
         <h3 class="form-title">Formulário de Inscrição</h3>
         <form id="form-inscricao" class="form">
@@ -882,7 +902,7 @@
           </div>
           <div class="form-group">
             <label for="senha">Crie uma Palavra-passe para o seu acesso *</label>
-            <input type="password" id="senha" required placeholder="••••••••">
+            <input type="password" id="senha" required placeholder="••••••••" minlength="6">
           </div>
           <button type="submit" id="btn-submit-inscricao" class="btn btn-primary btn-lg btn-block">Enviar Inscrição</button>
         </form>
@@ -958,10 +978,8 @@
     <svg viewBox="0 0 32 32" style="width:34px;height:34px;"><path fill="#ffffff" d="M19.11 17.205c-.372-.187-2.202-1.086-2.544-1.21-.343-.125-.593-.187-.843.187-.25.373-.969 1.21-1.188 1.46-.219.25-.438.281-.81.094-.372-.187-1.572-.58-2.995-1.848-1.108-.988-1.857-2.209-2.075-2.583-.219-.373-.023-.575.163-.76.168-.168.373-.438.56-.657.187-.219.25-.373.375-.625.125-.25.063-.469-.031-.656-.094-.187-.843-2.033-1.155-2.783-.303-.73-.612-.631-.843-.643l-.719-.012c-.25 0-.656.094-1 .469-.344.375-1.313 1.283-1.313 3.128 0 1.846 1.344 3.633 1.531 3.883.187.25 2.646 4.04 6.41 5.664.895.387 1.594.618 2.14.792.898.286 1.716.246 2.362.149.721-.108 2.202-.9 2.514-1.769.312-.868.312-1.614.219-1.769-.093-.155-.343-.249-.715-.436z"/><path fill="#ffffff" d="M16 0c-8.837 0-16 7.163-16 16 0 2.825.737 5.607 2.137 8.048l-2.137 7.952 8.134-2.133c2.372 1.295 5.053 1.975 7.866 1.975 8.837 0 16-7.163 16-16s-7.163-16-16-16zm0 29.381c-2.433 0-4.814-.648-6.9-1.874l-.494-.293-5.137 1.347 1.371-5.006-.323-.514c-1.34-2.133-2.05-4.606-2.05-7.142 0-7.443 6.057-13.5 13.5-13.5s13.5 6.057 13.5 13.5-6.057 13.5-13.5 13.5z"/></svg>
   </a>
 
-  <!-- Script com Chamada de API PostgreSQL e Redirecionamento -->
+  <!-- Scripts de UI (menu + modal) -->
   <script>
-    
-
     // Menu Mobile
     const menuToggle = document.getElementById('menu-toggle');
     const nav = document.getElementById('nav');
@@ -969,70 +987,212 @@
 
     // Modal de Login
     const modalLogin = document.getElementById('modal-login');
-    document.getElementById('btn-open-login').onclick = () => modalLogin.classList.add('active');
+    document.getElementById('btn-open-login').onclick = () => {
+      modalLogin.classList.add('active');
+      document.getElementById('login-msg').className = 'login-msg';
+      document.getElementById('login-msg').textContent = '';
+    };
     document.getElementById('btn-close-login').onclick = () => modalLogin.classList.remove('active');
 
-    
-  <!-- Firebase -->
-  </script>
-<script type="module">
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-
-const firebaseConfig = {
-    apiKey: "AIzaSyDbKJ960IvbzqvXNvDgDErcLeodvEe_rV0",
-    authDomain: "etap-12.firebaseapp.com",
-    databaseURL: "https://etap-12-default-rtdb.firebaseio.com",
-    projectId: "etap-12",
-    storageBucket: "etap-12.firebasestorage.app",
-    messagingSenderId: "999277533027",
-    appId: "1:999277533027:web:1ade39048054e4e6b26556"
-};
-
-
-const app = initializeApp(firebaseConfig);
-
-const database = getDatabase(app);
-
-// Guardar inscrição no Firebase
-
-const formulario = document.getElementById("form-inscricao");
-
-formulario.addEventListener("submit", (e) => {
-
-    e.preventDefault();
-
-
-    const nome = document.getElementById("nome").value;
-    const telefone = document.getElementById("telefone").value;
-    const email = document.getElementById("email").value;
-    const curso = document.getElementById("curso").value;
-    const senha = document.getElementById("senha").value;
-
-
-    const novaInscricao = push(ref(database, "inscricoes"));
-
-
-    set(novaInscricao, {
-        nome: nome,
-        telefone: telefone,
-        email: email,
-        curso: curso,
-        senha: senha
+    // Fechar modal ao clicar fora
+    modalLogin.addEventListener('click', (e) => {
+      if (e.target === modalLogin) modalLogin.classList.remove('active');
     });
 
+    // Header shadow ao scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
 
-    alert("Inscrição enviada com sucesso!");
+  <!-- Firebase + Lógica de Inscrição e Login -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, set, get, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+    const firebaseConfig = {
+      apiKey: "AIzaSyDbKJ960IvbzqvXNvDgDErcLeodvEe_rV0",
+      authDomain: "etap-12.firebaseapp.com",
+      databaseURL: "https://etap-12-default-rtdb.firebaseio.com",
+      projectId: "etap-12",
+      storageBucket: "etap-12.firebasestorage.app",
+      messagingSenderId: "999277533027",
+      appId: "1:999277533027:web:1ade39048054e4e6b26556"
+    };
 
-    formulario.reset();
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
 
-});
+    // ========== Sessão do utilizador ==========
+    const SESSION_KEY = 'etap_user';
 
+    function getSession() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY));
+      } catch {
+        return null;
+      }
+    }
 
-</script>  
+    function setSession(user) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+      updateUI();
+    }
 
-</body>  
+    function clearSession() {
+      localStorage.removeItem(SESSION_KEY);
+      updateUI();
+    }
+
+    function updateUI() {
+      const user = getSession();
+      const badge = document.getElementById('user-badge');
+      const btnLogin = document.getElementById('btn-open-login');
+      const userName = document.getElementById('user-name');
+
+      if (user) {
+        badge.classList.add('visible');
+        btnLogin.style.display = 'none';
+        userName.textContent = user.nome ? user.nome.split(' ')[0] : user.email;
+      } else {
+        badge.classList.remove('visible');
+        btnLogin.style.display = '';
+      }
+    }
+
+    // Botão Sair
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      clearSession();
+      alert('Sessão terminada com sucesso.');
+    });
+
+    // Verificar sessão ao carregar
+    updateUI();
+
+    // ========== Formulário de Inscrição ==========
+    const formulario = document.getElementById("form-inscricao");
+
+    formulario.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const telefone = document.getElementById("telefone").value.trim();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const curso = document.getElementById("curso").value;
+      const senha = document.getElementById("senha").value;
+
+      if (senha.length < 6) {
+        alert("A palavra-passe deve ter pelo menos 6 caracteres.");
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit-inscricao");
+      btn.disabled = true;
+      btn.textContent = "A enviar...";
+
+      try {
+        // Verificar se o e-mail já existe
+        const q = query(ref(database, "inscricoes"), orderByChild("email"), equalTo(email));
+        const snapshot = await get(q);
+
+        if (snapshot.exists()) {
+          alert("Este e-mail já está registado. Use o Login ou outro e-mail.");
+          btn.disabled = false;
+          btn.textContent = "Enviar Inscrição";
+          return;
+        }
+
+        const novaInscricao = push(ref(database, "inscricoes"));
+
+        await set(novaInscricao, {
+          nome,
+          telefone,
+          email,
+          curso,
+          senha,
+          data: new Date().toISOString()
+        });
+
+        // Guardar sessão automaticamente após inscrição
+        setSession({ nome, email, curso });
+
+        alert("Inscrição enviada com sucesso! Já está autenticado.");
+        formulario.reset();
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao enviar inscrição. Tente novamente.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enviar Inscrição";
+      }
+    });
+
+    // ========== Formulário de Login ==========
+    const formLogin = document.getElementById("form-login");
+    const loginMsg = document.getElementById("login-msg");
+
+    formLogin.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const senha = document.getElementById("login-senha").value;
+
+      const btn = document.getElementById("btn-submit-login");
+      btn.disabled = true;
+      btn.textContent = "A entrar...";
+      loginMsg.className = "login-msg";
+      loginMsg.textContent = "";
+
+      try {
+        const q = query(ref(database, "inscricoes"), orderByChild("email"), equalTo(email));
+        const snapshot = await get(q);
+
+        if (!snapshot.exists()) {
+          loginMsg.className = "login-msg error";
+          loginMsg.textContent = "E-mail não encontrado. Faça a inscrição primeiro.";
+          return;
+        }
+
+        let utilizador = null;
+        snapshot.forEach((child) => {
+          const data = child.val();
+          if (data.senha === senha) {
+            utilizador = { id: child.key, ...data };
+          }
+        });
+
+        if (!utilizador) {
+          loginMsg.className = "login-msg error";
+          loginMsg.textContent = "Palavra-passe incorrecta.";
+          return;
+        }
+
+        // Login com sucesso
+        setSession({
+          nome: utilizador.nome,
+          email: utilizador.email,
+          curso: utilizador.curso
+        });
+
+        loginMsg.className = "login-msg success";
+        loginMsg.textContent = "Login efectuado com sucesso!";
+
+        setTimeout(() => {
+          modalLogin.classList.remove("active");
+          formLogin.reset();
+          loginMsg.className = "login-msg";
+        }, 1000);
+
+      } catch (err) {
+        console.error(err);
+        loginMsg.className = "login-msg error";
+        loginMsg.textContent = "Erro de ligação. Tente novamente.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Entrar";
+      }
+    });
+  </script>
+
+</body>
 </html>
